@@ -5,6 +5,11 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="description" content="Ghhnu Game is a 2D adventure inspired by Rucoy. Offline, forever. Download the Android APK.">
 <meta name="theme-color" content="#12151c">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Ghhnu Game">
+<meta property="og:description" content="A 2D adventure inspired by Rucoy. Offline, forever.">
+<meta property="og:image" content="background.png">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/png" href="logo.png">
 <link rel="apple-touch-icon" href="logo.png">
 <title>Ghhnu Game</title>
@@ -13,278 +18,238 @@
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Press+Start+2P&display=swap" rel="stylesheet">
 <style>
   :root {
-    --bg-blur: 8px;             /* borrosidad del fondo: súbelo o bájalo a tu gusto */
-    --fx-blur: 16px;            /* intensidad del difuminado al cambiar de idioma */
-    --fx-time: 0.45s;           /* duración del difuminado (entrada y salida) */
-    --ink: #12151c;
-    --panel: rgba(18, 21, 28, 0.78);
-    --line: rgba(255, 255, 255, 0.12);
-    --text: #eef0f4;
-    --muted: #aab1be;
-    --gold: #f0bf4c;
-    --gold-hover: #f7cf6d;
-    --gold-ink: #1d1605;
+    --bg-blur: 8px; --fx-blur: 16px; --fx-time: 0.45s;
+    --ink: #12151c; --panel: rgba(18,21,28,.78); --line: rgba(255,255,255,.12);
+    --text: #eef0f4; --muted: #b4bbc8; --gold: #f0bf4c; --gold-hover: #f7cf6d; --gold-ink: #1d1605;
     --radius: 14px;
   }
-
   * { box-sizing: border-box; margin: 0; padding: 0; }
   [hidden] { display: none !important; }
-  html { -webkit-text-size-adjust: 100%; scrollbar-gutter: stable; }
-
+  html { -webkit-text-size-adjust: 100%; scrollbar-gutter: stable; scroll-behavior: smooth; }
   body {
     font-family: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-    font-size: 1.0625rem;
-    line-height: 1.65;
-    color: var(--text);
-    background: var(--ink);
-    min-height: 100vh;
-    min-height: 100dvh;
-    overflow-x: hidden;
+    font-size: 1.0625rem; line-height: 1.65; color: var(--text); background: var(--ink);
+    min-height: 100dvh; overflow-x: hidden;
     padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
   }
-
-  /* Fondo borroso */
   body::before {
-    content: "";
-    position: fixed;
-    inset: -30px;
+    content: ""; position: fixed; inset: -30px; z-index: -2;
     background: var(--ink) url("background.png") center / cover no-repeat;
     filter: blur(var(--bg-blur));
-    z-index: -2;
   }
   body::after {
-    content: "";
-    position: fixed;
-    inset: 0;
-    background: linear-gradient(180deg, rgba(12,14,20,0.72) 0%, rgba(12,14,20,0.5) 45%, rgba(12,14,20,0.85) 100%);
-    z-index: -1;
-    pointer-events: none;
+    content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none;
+    background: linear-gradient(180deg, rgba(12,14,20,.72) 0%, rgba(12,14,20,.5) 45%, rgba(12,14,20,.88) 100%);
   }
+  .skip { position: absolute; left: 1rem; top: -4rem; z-index: 20; padding: .6rem 1rem; background: var(--gold); color: var(--gold-ink); border-radius: 8px; font-weight: 600; }
+  .skip:focus { top: 1rem; }
 
   main {
-    width: min(100%, 1040px);
-    margin: 0 auto;
+    width: min(100%, 1040px); margin: 0 auto;
     padding: clamp(4.5rem, 10vw, 5.5rem) clamp(1.1rem, 4vw, 2rem) 2.5rem;
     transition: filter var(--fx-time) ease, opacity var(--fx-time) ease, transform var(--fx-time) ease;
   }
+  html.fx-out main { filter: blur(var(--fx-blur)); opacity: 0; transform: scale(.985); }
 
-  /* Cambio de idioma: el contenido se difumina y se desvanece, y vuelve a aparecer nítido */
-  html.fx-out main {
-    filter: blur(var(--fx-blur));
-    opacity: 0;
-    transform: scale(0.985);
-  }
-
-  /* Hero */
+  /* Hero: el único momento animado de la página */
   .hero { text-align: center; padding-bottom: clamp(2.5rem, 7vw, 4.5rem); }
+  .logo {
+    width: clamp(88px, 22vw, 128px); height: auto; display: block; margin: 0 auto 1.6rem;
+    image-rendering: pixelated; filter: drop-shadow(0 8px 18px rgba(0,0,0,.5));
+    animation: float 4s ease-in-out infinite;
+  }
+  @keyframes float { 50% { transform: translateY(-8px); } }
   h1 {
-    font-family: "Press Start 2P", monospace;
-    font-weight: 400;
-    font-size: clamp(1.6rem, 6.5vw, 3.2rem);
-    line-height: 1.3;
-    color: var(--gold);
-    text-shadow: 0 3px 0 rgba(0, 0, 0, 0.45);
+    font-family: "Press Start 2P", monospace; font-weight: 400;
+    font-size: clamp(1.6rem, 6.5vw, 3.2rem); line-height: 1.3; color: var(--gold);
+    text-shadow: 0 3px 0 rgba(0,0,0,.45);
   }
-  .tagline {
-    margin: 1.4rem auto 0;
-    max-width: 30ch;
-    font-size: clamp(1.1rem, 3.2vw, 1.35rem);
-    color: var(--text);
-  }
+  .tagline { margin: 1.4rem auto 0; max-width: 30ch; font-size: clamp(1.1rem, 3.2vw, 1.35rem); }
 
   .btn {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    margin-top: 2.2rem;
-    min-height: 56px;
-    padding: 0 2.4rem;
-    font: inherit;
-    font-weight: 600;
-    font-size: 1.1rem;
-    color: var(--gold-ink);
-    background: var(--gold);
-    border: 0;
-    border-radius: 999px;
-    cursor: pointer;
-    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
-    transition: background 0.15s, transform 0.15s;
+    display: inline-flex; align-items: center; justify-content: center; gap: .7rem;
+    margin-top: 2.2rem; min-height: 58px; padding: 0 2.4rem;
+    font: inherit; font-weight: 600; font-size: 1.1rem; color: var(--gold-ink);
+    background: var(--gold); border: 0; border-radius: 999px; cursor: pointer;
+    box-shadow: 0 8px 24px rgba(0,0,0,.35); transition: background .15s, transform .15s;
   }
+  .btn svg { width: 22px; height: 22px; flex: none; }
   .btn:hover { background: var(--gold-hover); }
   .btn:active { transform: translateY(1px); }
   .btn:focus-visible { outline: 3px solid #fff; outline-offset: 4px; }
   .btn[disabled] { background: #7c8190; cursor: default; box-shadow: none; }
-  .file-info { margin-top: 1rem; color: var(--muted); font-size: 0.95rem; }
+  .file-info { margin-top: 1rem; color: var(--muted); font-size: .95rem; }
 
-  /* Paneles */
   .panel {
-    background: var(--panel);
-    border: 1px solid var(--line);
-    border-radius: var(--radius);
-    backdrop-filter: blur(10px);
-    -webkit-backdrop-filter: blur(10px);
+    background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius);
+    backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
   }
-  h2 { font-size: 1.2rem; font-weight: 600; line-height: 1.3; margin-bottom: 0.7rem; }
-
+  h2 { font-size: 1.2rem; font-weight: 600; line-height: 1.3; margin-bottom: .7rem; }
   .about { padding: clamp(1.4rem, 4vw, 2.2rem); }
-  .about p { max-width: 66ch; color: var(--text); }
+  .about p { max-width: 66ch; }
   .about p + p { margin-top: 1rem; }
   .about b { color: var(--gold); font-weight: 600; }
 
-  .notes {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 1.25rem;
-    margin-top: 1.25rem;
-  }
+  .notes { display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem; margin-top: 1.25rem; }
   .note { padding: clamp(1.3rem, 3.5vw, 1.8rem); }
   .note p { color: var(--muted); }
   .note b { color: var(--text); font-weight: 600; }
   .note.offline { border-top: 3px solid #e0645a; }
   .note.save { border-top: 3px solid #5a8fe0; }
 
-  footer {
-    text-align: center;
-    margin-top: 2.5rem;
-    color: var(--muted);
-    font-size: 0.95rem;
+  /* Instalación: aquí sí hay una secuencia real, por eso van numerados */
+  .install { margin-top: 1.25rem; padding: clamp(1.4rem, 4vw, 2.2rem); }
+  .steps { list-style: none; counter-reset: s; display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.25rem; margin-top: 1rem; }
+  .steps li { counter-increment: s; display: flex; gap: .9rem; color: var(--muted); }
+  .steps li::before {
+    content: counter(s); flex: none; width: 2.1rem; height: 2.1rem; border-radius: 50%;
+    display: grid; place-items: center; font-weight: 600; color: var(--gold-ink); background: var(--gold);
   }
+  .steps b { color: var(--text); font-weight: 600; display: block; }
 
-  /* ---------- Selector de idioma ---------- */
-  .lang {
-    position: fixed;
-    top: calc(env(safe-area-inset-top, 0px) + 14px);
-    right: calc(env(safe-area-inset-right, 0px) + 14px);
-    z-index: 5;
-  }
+  footer { text-align: center; margin-top: 2.5rem; color: var(--muted); font-size: .95rem; }
+
+  /* Selector de idioma */
+  .lang { position: fixed; top: calc(env(safe-area-inset-top, 0px) + 14px); right: calc(env(safe-area-inset-right, 0px) + 14px); z-index: 5; }
   .lang-btn {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.5rem;
-    min-height: 44px;
-    padding: 0 1rem;
-    font: inherit;
-    font-weight: 500;
-    font-size: 0.95rem;
-    color: var(--text);
-    background: var(--panel);
-    border: 1px solid var(--line);
-    border-radius: 999px;
-    cursor: pointer;
-    backdrop-filter: blur(10px);
-    -webkit-backdrop-filter: blur(10px);
-    transition: background 0.15s;
+    display: inline-flex; align-items: center; gap: .5rem; min-height: 44px; padding: 0 1rem;
+    font: inherit; font-weight: 500; font-size: .95rem; color: var(--text);
+    background: var(--panel); border: 1px solid var(--line); border-radius: 999px; cursor: pointer;
+    backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); transition: background .15s;
   }
-  .lang-btn:hover { background: rgba(40, 45, 58, 0.9); }
+  .lang-btn:hover { background: rgba(40,45,58,.9); }
   .lang-btn:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
   .lang-btn svg { width: 18px; height: 18px; flex: none; }
   .lang-menu {
-    position: absolute;
-    top: calc(100% + 8px);
-    right: 0;
-    min-width: 170px;
-    padding: 6px;
-    background: #1a1e28;
-    border: 1px solid var(--line);
-    border-radius: 12px;
-    box-shadow: 0 16px 40px rgba(0, 0, 0, 0.5);
+    position: absolute; top: calc(100% + 8px); right: 0; min-width: 170px; padding: 6px;
+    background: #1a1e28; border: 1px solid var(--line); border-radius: 12px; box-shadow: 0 16px 40px rgba(0,0,0,.5);
   }
   .lang-menu button {
-    display: block;
-    width: 100%;
-    text-align: left;
-    padding: 0.65rem 0.9rem;
-    font: inherit;
-    color: var(--text);
-    background: transparent;
-    border: 0;
-    border-radius: 8px;
-    cursor: pointer;
+    display: block; width: 100%; text-align: left; padding: .65rem .9rem; font: inherit; color: var(--text);
+    background: transparent; border: 0; border-radius: 8px; cursor: pointer;
   }
-  .lang-menu button:hover { background: rgba(255, 255, 255, 0.08); }
+  .lang-menu button:hover { background: rgba(255,255,255,.08); }
   .lang-menu button:focus-visible { outline: 2px solid #fff; outline-offset: -2px; }
   .lang-menu button[aria-checked="true"] { color: var(--gold); font-weight: 600; }
 
-  /* ---------- Pantalla de descarga ---------- */
-  .overlay {
-    position: fixed;
-    inset: 0;
-    background: rgba(8, 10, 15, 0.8);
-    display: none;
-    align-items: center;
-    justify-content: center;
-    padding: 1.25rem;
-    z-index: 10;
-  }
+  /* Diálogo de descarga */
+  .overlay { position: fixed; inset: 0; background: rgba(8,10,15,.8); display: none; align-items: center; justify-content: center; padding: 1.25rem; z-index: 10; }
   .overlay.open { display: flex; }
-  .dl {
-    width: min(460px, 100%);
-    padding: 1.8rem clamp(1.2rem, 5vw, 2rem);
-    text-align: center;
-    background: #1a1e28;
-    border: 1px solid var(--line);
-    border-radius: var(--radius);
-    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.5);
-  }
+  .dl { width: min(460px, 100%); padding: 1.8rem clamp(1.2rem, 5vw, 2rem); text-align: center; background: #1a1e28; border: 1px solid var(--line); border-radius: var(--radius); box-shadow: 0 24px 60px rgba(0,0,0,.5); }
   .dl h3 { font-size: 1.2rem; font-weight: 600; }
-  .dl-file { color: var(--muted); margin: 0.2rem 0 1.4rem; font-size: 0.95rem; }
-
-  .bar {
-    height: 14px;
-    background: rgba(255, 255, 255, 0.1);
-    border-radius: 999px;
-    overflow: hidden;
-  }
-  .bar-fill {
-    height: 100%;
-    width: 0%;
-    background: var(--gold);
-    border-radius: 999px;
-    transition: width 0.15s linear;
-  }
+  .dl-file { color: var(--muted); margin: .2rem 0 1.4rem; font-size: .95rem; }
+  .bar { height: 14px; background: rgba(255,255,255,.1); border-radius: 999px; overflow: hidden; }
+  .bar-fill { height: 100%; width: 0%; background: var(--gold); border-radius: 999px; transition: width .15s linear; }
   .bar.indeterminate .bar-fill { width: 30%; animation: slide 1s ease-in-out infinite alternate; }
   @keyframes slide { from { margin-left: 0; } to { margin-left: 70%; } }
-
-  .bar-pct { margin-top: 0.8rem; font-size: 1.6rem; font-weight: 600; font-variant-numeric: tabular-nums; }
-  .dl-stats { margin-top: 0.2rem; color: var(--muted); font-size: 0.95rem; min-height: 1.6em; }
-  .dl-actions { display: none; margin-top: 1.4rem; }
-  .dl-actions.show { display: block; }
+  .bar-pct { margin-top: .8rem; font-size: 1.6rem; font-weight: 600; font-variant-numeric: tabular-nums; }
+  .dl-stats { margin-top: .2rem; color: var(--muted); font-size: .95rem; min-height: 1.6em; }
+  .dl-actions { margin-top: 1.4rem; }
   .btn-small {
-    font: inherit;
-    font-weight: 500;
-    color: var(--text);
-    background: transparent;
-    border: 1px solid var(--line);
-    border-radius: 999px;
-    padding: 0.7rem 1.8rem;
-    cursor: pointer;
-    transition: background 0.15s;
+    font: inherit; font-weight: 500; color: var(--text); background: transparent;
+    border: 1px solid var(--line); border-radius: 999px; padding: .7rem 1.8rem; cursor: pointer; transition: background .15s;
   }
-  .btn-small:hover { background: rgba(255, 255, 255, 0.08); }
+  .btn-small:hover { background: rgba(255,255,255,.08); }
   .btn-small:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
 
-  /* Móvil */
-  @media (max-width: 700px) {
+  @media (max-width: 760px) {
     body { font-size: 1.02rem; }
-    .notes { grid-template-columns: 1fr; }
+    .notes, .steps { grid-template-columns: 1fr; }
     .btn { width: 100%; max-width: 340px; }
   }
   @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
     .btn, .bar-fill, .btn-small, .lang-btn, main { transition: none; }
+    .logo { animation: none; }
     .bar.indeterminate .bar-fill { animation: none; margin-left: 35%; }
+  }
+
+  /* ===== Tema RPG ===== */
+  :root { --panel: rgba(16,20,42,.9); --edge: #4a3a1e; --gold-dark: #b8861f; }
+  main { position: relative; z-index: 1; }
+
+  /* Brasas que suben (único movimiento de fondo) */
+  .embers { position: fixed; inset: 0; overflow: hidden; pointer-events: none; z-index: 0; }
+  .embers i {
+    position: absolute; bottom: -12px; left: var(--left); width: var(--s); height: var(--s);
+    background: var(--c); box-shadow: 0 0 8px var(--c); opacity: 0;
+    animation: rise var(--d) linear var(--l) infinite;
+  }
+  @keyframes rise {
+    0% { transform: translate(0,0); opacity: 0; }
+    10% { opacity: .9; }
+    100% { transform: translate(var(--x), -105vh); opacity: 0; }
+  }
+
+  /* Título con luz de antorcha y logo con movimiento a pasos */
+  h1 { animation: torch 2.4s ease-in-out infinite; text-shadow: 0 4px 0 #000, 0 0 22px rgba(240,191,76,.35); }
+  @keyframes torch {
+    50% { text-shadow: 0 4px 0 #000, 0 0 38px rgba(240,191,76,.65); }
+  }
+  .logo { animation: float 2.4s steps(4) infinite; }
+
+  /* Cuadros de diálogo estilo menú de RPG */
+  .panel {
+    background: linear-gradient(180deg, #1d2547 0%, #11152b 100%);
+    border: 3px solid var(--edge); border-radius: 4px;
+    box-shadow: 0 0 0 3px #000, inset 0 0 0 2px rgba(0,0,0,.65), inset 0 0 0 5px rgba(240,191,76,.14), 0 12px 30px rgba(0,0,0,.45);
+  }
+  .note.offline { border-top-color: #e0645a; }
+  .note.save { border-top-color: #5a8fe0; }
+  h2 { font-family: "Press Start 2P", monospace; font-weight: 400; font-size: .85rem; line-height: 1.6; color: var(--gold); display: flex; align-items: center; margin-bottom: 1rem; }
+  h2::before { content: ""; flex: none; width: .65em; height: .65em; margin-right: .8em; background: var(--gold); box-shadow: 0 0 0 2px #000; }
+
+  /* Botón de misión */
+  .btn {
+    border-radius: 0; padding: 0 1.8rem; min-height: 64px;
+    font-family: "Press Start 2P", monospace; font-weight: 400; font-size: .82rem; line-height: 1.4;
+    background: var(--gold);
+    box-shadow: inset -4px -4px 0 var(--gold-dark), inset 4px 4px 0 #ffe08a, 0 0 0 4px #000, 0 8px 0 4px #000;
+    animation: glow 1.8s ease-in-out infinite;
+    transition: transform .1s, box-shadow .1s, background .1s;
+  }
+  @keyframes glow { 50% { filter: drop-shadow(0 0 14px rgba(240,191,76,.6)); } }
+  .btn:hover { background: var(--gold-hover); transform: translateY(-3px); }
+  .btn:active { transform: translateY(6px); box-shadow: inset -4px -4px 0 var(--gold-dark), inset 4px 4px 0 #ffe08a, 0 0 0 4px #000, 0 2px 0 4px #000; }
+  .btn[disabled] { animation: none; box-shadow: inset -4px -4px 0 #5d6270, inset 4px 4px 0 #9ca1ae, 0 0 0 4px #000, 0 8px 0 4px #000; }
+  .file-info { margin-top: 1.6rem; }
+
+  /* Misiones de instalación */
+  .steps li::before {
+    border-radius: 0; width: 2.3rem; height: 2.3rem; flex: none; font-family: "Press Start 2P", monospace; font-weight: 400; font-size: .8rem;
+    box-shadow: inset -3px -3px 0 var(--gold-dark), 0 0 0 3px #000;
+  }
+
+  /* Selector de idioma */
+  .lang-btn { border-radius: 4px; border: 2px solid var(--edge); background: #141934; box-shadow: 0 0 0 2px #000; }
+  .lang-menu { border-radius: 4px; border: 3px solid var(--edge); background: #141934; box-shadow: 0 0 0 3px #000; }
+  .lang-menu button { border-radius: 0; display: flex; align-items: center; }
+  .lang-menu button::before { content: ""; width: 8px; height: 8px; margin-right: .7rem; flex: none; }
+  .lang-menu button:hover::before, .lang-menu button[aria-checked="true"]::before { background: var(--gold); }
+
+  /* Diálogo de descarga: barra de experiencia por segmentos */
+  .dl { border-radius: 4px; border: 3px solid var(--edge); background: linear-gradient(180deg, #1d2547, #11152b); box-shadow: 0 0 0 3px #000, inset 0 0 0 5px rgba(240,191,76,.14), 0 24px 60px rgba(0,0,0,.6); }
+  .dl h3 { font-family: "Press Start 2P", monospace; font-weight: 400; font-size: .9rem; line-height: 1.5; color: var(--gold); }
+  .bar { height: 26px; border-radius: 0; background: #1a0f0f; border: 3px solid #000; box-shadow: 0 0 0 2px var(--edge); }
+  .bar-fill {
+    border-radius: 0;
+    background: repeating-linear-gradient(90deg, transparent 0 10px, rgba(0,0,0,.45) 10px 12px), linear-gradient(180deg, #ffe08a 0 30%, var(--gold) 30% 70%, var(--gold-dark) 70%);
+  }
+  .bar-pct { font-family: "Press Start 2P", monospace; font-weight: 400; font-size: 1.1rem; }
+  .btn-small { border-radius: 0; border: 2px solid var(--edge); box-shadow: 0 0 0 2px #000; }
+
+  @media (prefers-reduced-motion: reduce) {
+    .embers { display: none; }
+    h1, .btn, .logo { animation: none; }
   }
 </style>
 </head>
 <body>
+<a class="skip" href="#page" data-i18n="skip">Skip to content</a>
 
-<!-- Selector de idioma -->
 <div class="lang" id="lang">
   <button class="lang-btn" id="langBtn" type="button" aria-haspopup="menu" aria-expanded="false" aria-controls="langMenu" data-i18n-aria="langLabel" aria-label="Change language">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-      <circle cx="12" cy="12" r="9"></circle>
-      <path d="M3 12h18"></path>
-      <path d="M12 3a14 14 0 0 1 0 18a14 14 0 0 1 0-18"></path>
-    </svg>
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3a14 14 0 0 1 0 18a14 14 0 0 1 0-18"/></svg>
     <span id="langCode">EN</span>
   </button>
   <div class="lang-menu" id="langMenu" role="menu" hidden>
@@ -296,11 +261,15 @@
   </div>
 </div>
 
-<main id="page">
+<main id="page" tabindex="-1">
   <header class="hero">
+    <img class="logo" src="logo.png" alt="" width="128" height="128" onerror="this.remove()">
     <h1>Ghhnu<br>Game</h1>
     <p class="tagline" data-i18n="tagline">A 2D adventure inspired by Rucoy. Offline, forever.</p>
-    <button class="btn" id="downloadBtn" type="button" data-i18n="dlBtn">Download APK</button>
+    <button class="btn" id="downloadBtn" type="button">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 11 5 5 5-5"/><path d="M5 21h14"/></svg>
+      <span data-i18n="dlBtn">Download APK</span>
+    </button>
     <p class="file-info" data-i18n="fileInfo">For Android · Ghhnu Game.apk</p>
   </header>
 
@@ -315,45 +284,45 @@
       <h2 id="offline-title" data-i18n="offlineTitle">Always offline</h2>
       <p data-i18n-html="offlineText">I want to make one thing clear: this game will <b>never</b> be online. If you want to play something online, go play Rucoy. This will always be offline.</p>
     </section>
-
     <section class="panel note save" aria-labelledby="save-title">
       <h2 id="save-title" data-i18n="saveTitle">Your progress</h2>
       <p data-i18n="saveText">Your progress is saved on your device. When I announce an update, don’t uninstall the game. Just download the new APK and an “Update” button will appear. The moment you uninstall the game from your phone, your progress ceases to exist.</p>
     </section>
   </div>
 
+  <section class="panel install" aria-labelledby="install-title">
+    <h2 id="install-title" data-i18n="installTitle">How to install</h2>
+    <ol class="steps">
+      <li><div><b data-i18n="s1t">Download the APK</b><span data-i18n="s1d">Tap the download button on this page.</span></div></li>
+      <li><div><b data-i18n="s2t">Open the file</b><span data-i18n="s2d">If Android asks, allow installs from your browser.</span></div></li>
+      <li><div><b data-i18n="s3t">Install and play</b><span data-i18n="s3d">To update later, install the new APK over the old one.</span></div></li>
+    </ol>
+  </section>
+
   <footer data-i18n="footer">Made by Ghhnu</footer>
 </main>
 
-<!-- Pantalla de descarga -->
 <div class="overlay" id="overlay" role="dialog" aria-modal="true" aria-labelledby="dl-title">
   <div class="dl">
     <h3 id="dl-title" data-i18n="dlTitle">Downloading</h3>
     <p class="dl-file">Ghhnu Game.apk</p>
-    <div class="bar" id="bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
-      <div class="bar-fill" id="barFill"></div>
-    </div>
+    <div class="bar" id="bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div class="bar-fill" id="barFill"></div></div>
     <p class="bar-pct" id="barPct">0%</p>
     <p class="dl-stats" id="dlStats" aria-live="polite" data-i18n="dlStarting">Starting…</p>
-    <div class="dl-actions" id="dlActions">
-      <button class="btn-small" id="closeBtn" type="button" data-i18n="close">Close</button>
-    </div>
+    <div class="dl-actions"><button class="btn-small" id="closeBtn" type="button" data-i18n="cancel">Cancel</button></div>
   </div>
 </div>
 
 <script>
 (function () {
-  // Nombre EXACTO del APK (mayúsculas y espacios incluidos) y debe estar en la misma carpeta que este index.html
-  var FILE = "Ghhnu Game.apk";
+  var FILE = "Ghhnu Game.apk"; // nombre EXACTO del APK, en la misma carpeta que este index.html
 
-  /* ---------- Traducciones ---------- */
   var I18N = {
     en: {
       metaDesc: "Ghhnu Game is a 2D adventure inspired by Rucoy. Offline, forever. Download the Android APK.",
-      langLabel: "Change language",
+      skip: "Skip to content", langLabel: "Change language",
       tagline: "A 2D adventure inspired by Rucoy. Offline, forever.",
-      dlBtn: "Download APK",
-      fileInfo: "For Android · Ghhnu Game.apk",
+      dlBtn: "Download APK", fileInfo: "For Android · Ghhnu Game.apk",
       aboutTitle: "About the game",
       about1: "First off, let me introduce myself. I’m <b>Ghhnu</b>, and I started playing Rucoy about 9 years ago. Ever since I began creating content on YouTube, I always wanted to make a game similar to Rucoy, or be part of Rucoy itself. Unfortunately, the second one didn’t work out, but I made the first one a reality.",
       about2: "The gameplay is like Rucoy. There’s not much to explain, better that you discover it for yourselves.",
@@ -361,25 +330,22 @@
       offlineText: "I want to make one thing clear: this game will <b>never</b> be online. If you want to play something online, go play Rucoy. This will always be offline.",
       saveTitle: "Your progress",
       saveText: "Your progress is saved on your device. When I announce an update, don’t uninstall the game. Just download the new APK and an “Update” button will appear. The moment you uninstall the game from your phone, your progress ceases to exist.",
+      installTitle: "How to install",
+      s1t: "Download the APK", s1d: "Tap the download button on this page.",
+      s2t: "Open the file", s2d: "If Android asks, allow installs from your browser.",
+      s3t: "Install and play", s3d: "To update later, install the new APK over the old one.",
       footer: "Made by Ghhnu",
-      dlTitle: "Downloading",
-      dlStarting: "Starting…",
-      dlComplete: "Download complete",
-      dlStarted: "Download started",
+      dlTitle: "Downloading", dlStarting: "Starting…", dlComplete: "Download complete", dlStarted: "Download started",
       dlOpenApk: "Open the APK on your phone to install the game.",
       dlBrowser: "Your browser is handling the download. Check your downloads folder.",
-      dlFailTitle: "Download failed",
-      dlError: "The file could not be found. Please try again later.",
-      close: "Close",
-      of: "of",
-      downloaded: "downloaded"
+      dlFailTitle: "Download failed", dlError: "The file could not be found. Please try again later.",
+      cancel: "Cancel", close: "Close", of: "of", downloaded: "downloaded"
     },
     es: {
       metaDesc: "Ghhnu Game es una aventura 2D inspirada en Rucoy. Sin conexión, para siempre. Descarga el APK para Android.",
-      langLabel: "Cambiar idioma",
+      skip: "Saltar al contenido", langLabel: "Cambiar idioma",
       tagline: "Una aventura 2D inspirada en Rucoy. Sin conexión, para siempre.",
-      dlBtn: "Descargar APK",
-      fileInfo: "Para Android · Ghhnu Game.apk",
+      dlBtn: "Descargar APK", fileInfo: "Para Android · Ghhnu Game.apk",
       aboutTitle: "Sobre el juego",
       about1: "Antes de nada, déjame presentarme. Soy <b>Ghhnu</b> y empecé a jugar a Rucoy hace unos 9 años. Desde que empecé a crear contenido en YouTube, siempre quise hacer un juego parecido a Rucoy, o formar parte del propio Rucoy. Por desgracia, lo segundo no salió, pero lo primero lo hice realidad.",
       about2: "La jugabilidad es como la de Rucoy. No hay mucho que explicar, es mejor que lo descubráis vosotros mismos.",
@@ -387,25 +353,22 @@
       offlineText: "Quiero dejar una cosa clara: este juego <b>nunca</b> será online. Si quieres jugar a algo online, juega a Rucoy. Este siempre será offline.",
       saveTitle: "Tu progreso",
       saveText: "Tu progreso se guarda en tu dispositivo. Cuando anuncie una actualización, no desinstales el juego. Solo descarga el nuevo APK y aparecerá un botón de «Actualizar». En el momento en que desinstales el juego de tu teléfono, tu progreso deja de existir.",
+      installTitle: "Cómo instalarlo",
+      s1t: "Descarga el APK", s1d: "Pulsa el botón de descarga de esta página.",
+      s2t: "Abre el archivo", s2d: "Si Android lo pide, permite instalar desde tu navegador.",
+      s3t: "Instala y juega", s3d: "Para actualizar, instala el nuevo APK sobre el anterior.",
       footer: "Hecho por Ghhnu",
-      dlTitle: "Descargando",
-      dlStarting: "Iniciando…",
-      dlComplete: "Descarga completada",
-      dlStarted: "Descarga iniciada",
+      dlTitle: "Descargando", dlStarting: "Iniciando…", dlComplete: "Descarga completada", dlStarted: "Descarga iniciada",
       dlOpenApk: "Abre el APK en tu teléfono para instalar el juego.",
       dlBrowser: "Tu navegador está gestionando la descarga. Revisa tu carpeta de descargas.",
-      dlFailTitle: "Error en la descarga",
-      dlError: "No se pudo encontrar el archivo. Inténtalo de nuevo más tarde.",
-      close: "Cerrar",
-      of: "de",
-      downloaded: "descargados"
+      dlFailTitle: "Error en la descarga", dlError: "No se pudo encontrar el archivo. Inténtalo de nuevo más tarde.",
+      cancel: "Cancelar", close: "Cerrar", of: "de", downloaded: "descargados"
     },
     pt: {
       metaDesc: "Ghhnu Game é uma aventura 2D inspirada em Rucoy. Offline, para sempre. Baixe o APK para Android.",
-      langLabel: "Mudar idioma",
+      skip: "Ir para o conteúdo", langLabel: "Mudar idioma",
       tagline: "Uma aventura 2D inspirada em Rucoy. Offline, para sempre.",
-      dlBtn: "Baixar APK",
-      fileInfo: "Para Android · Ghhnu Game.apk",
+      dlBtn: "Baixar APK", fileInfo: "Para Android · Ghhnu Game.apk",
       aboutTitle: "Sobre o jogo",
       about1: "Primeiro, deixe-me me apresentar. Eu sou o <b>Ghhnu</b> e comecei a jogar Rucoy há cerca de 9 anos. Desde que comecei a criar conteúdo no YouTube, sempre quis fazer um jogo parecido com Rucoy, ou fazer parte do próprio Rucoy. Infelizmente, a segunda opção não deu certo, mas a primeira eu tornei realidade.",
       about2: "A jogabilidade é como a de Rucoy. Não há muito o que explicar, é melhor que vocês descubram por conta própria.",
@@ -413,25 +376,22 @@
       offlineText: "Quero deixar uma coisa clara: este jogo <b>nunca</b> será online. Se você quer jogar algo online, vá jogar Rucoy. Este será sempre offline.",
       saveTitle: "Seu progresso",
       saveText: "Seu progresso é salvo no seu dispositivo. Quando eu anunciar uma atualização, não desinstale o jogo. Basta baixar o novo APK e um botão “Atualizar” vai aparecer. No momento em que você desinstalar o jogo do seu celular, seu progresso deixa de existir.",
+      installTitle: "Como instalar",
+      s1t: "Baixe o APK", s1d: "Toque no botão de download desta página.",
+      s2t: "Abra o arquivo", s2d: "Se o Android pedir, permita instalar pelo seu navegador.",
+      s3t: "Instale e jogue", s3d: "Para atualizar, instale o novo APK por cima do antigo.",
       footer: "Feito por Ghhnu",
-      dlTitle: "Baixando",
-      dlStarting: "Iniciando…",
-      dlComplete: "Download concluído",
-      dlStarted: "Download iniciado",
+      dlTitle: "Baixando", dlStarting: "Iniciando…", dlComplete: "Download concluído", dlStarted: "Download iniciado",
       dlOpenApk: "Abra o APK no seu celular para instalar o jogo.",
       dlBrowser: "O seu navegador está cuidando do download. Verifique sua pasta de downloads.",
-      dlFailTitle: "Falha no download",
-      dlError: "Não foi possível encontrar o arquivo. Tente novamente mais tarde.",
-      close: "Fechar",
-      of: "de",
-      downloaded: "baixados"
+      dlFailTitle: "Falha no download", dlError: "Não foi possível encontrar o arquivo. Tente novamente mais tarde.",
+      cancel: "Cancelar", close: "Fechar", of: "de", downloaded: "baixados"
     },
     ru: {
       metaDesc: "Ghhnu Game — 2D-приключение по мотивам Rucoy. Офлайн навсегда. Скачайте APK для Android.",
-      langLabel: "Сменить язык",
+      skip: "Перейти к содержимому", langLabel: "Сменить язык",
       tagline: "2D-приключение по мотивам Rucoy. Офлайн навсегда.",
-      dlBtn: "Скачать APK",
-      fileInfo: "Для Android · Ghhnu Game.apk",
+      dlBtn: "Скачать APK", fileInfo: "Для Android · Ghhnu Game.apk",
       aboutTitle: "Об игре",
       about1: "Для начала позвольте представиться. Я <b>Ghhnu</b>, и я играю в Rucoy уже около 9 лет. С тех пор как я начал создавать контент на YouTube, я всегда хотел сделать игру, похожую на Rucoy, или стать частью самой Rucoy. К сожалению, второе не получилось, но первое я воплотил в жизнь.",
       about2: "Геймплей такой же, как в Rucoy. Объяснять особо нечего — лучше откройте всё сами.",
@@ -439,25 +399,22 @@
       offlineText: "Хочу сразу прояснить: эта игра <b>никогда</b> не будет онлайн. Если хотите играть онлайн — играйте в Rucoy. Эта игра всегда будет офлайн.",
       saveTitle: "Ваш прогресс",
       saveText: "Ваш прогресс сохраняется на вашем устройстве. Когда я объявлю об обновлении, не удаляйте игру. Просто скачайте новый APK, и появится кнопка «Обновить». Как только вы удалите игру с телефона, ваш прогресс исчезнет.",
+      installTitle: "Как установить",
+      s1t: "Скачайте APK", s1d: "Нажмите кнопку загрузки на этой странице.",
+      s2t: "Откройте файл", s2d: "Если Android попросит, разрешите установку из браузера.",
+      s3t: "Установите и играйте", s3d: "Для обновления установите новый APK поверх старого.",
       footer: "Сделано Ghhnu",
-      dlTitle: "Загрузка",
-      dlStarting: "Запуск…",
-      dlComplete: "Загрузка завершена",
-      dlStarted: "Загрузка начата",
+      dlTitle: "Загрузка", dlStarting: "Запуск…", dlComplete: "Загрузка завершена", dlStarted: "Загрузка начата",
       dlOpenApk: "Откройте APK на телефоне, чтобы установить игру.",
       dlBrowser: "Браузер занимается загрузкой. Проверьте папку «Загрузки».",
-      dlFailTitle: "Ошибка загрузки",
-      dlError: "Файл не найден. Попробуйте позже.",
-      close: "Закрыть",
-      of: "из",
-      downloaded: "загружено"
+      dlFailTitle: "Ошибка загрузки", dlError: "Файл не найден. Попробуйте позже.",
+      cancel: "Отмена", close: "Закрыть", of: "из", downloaded: "загружено"
     },
     fr: {
       metaDesc: "Ghhnu Game est une aventure 2D inspirée de Rucoy. Hors ligne, pour toujours. Téléchargez l’APK pour Android.",
-      langLabel: "Changer de langue",
+      skip: "Aller au contenu", langLabel: "Changer de langue",
       tagline: "Une aventure 2D inspirée de Rucoy. Hors ligne, pour toujours.",
-      dlBtn: "Télécharger l’APK",
-      fileInfo: "Pour Android · Ghhnu Game.apk",
+      dlBtn: "Télécharger l’APK", fileInfo: "Pour Android · Ghhnu Game.apk",
       aboutTitle: "À propos du jeu",
       about1: "Pour commencer, laissez-moi me présenter. Je suis <b>Ghhnu</b>, et je joue à Rucoy depuis environ 9 ans. Depuis que j’ai commencé à créer du contenu sur YouTube, j’ai toujours voulu faire un jeu similaire à Rucoy, ou faire partie de Rucoy lui-même. Malheureusement, la seconde option n’a pas fonctionné, mais j’ai réalisé la première.",
       about2: "Le gameplay est comme celui de Rucoy. Il n’y a pas grand-chose à expliquer, mieux vaut que vous le découvriez par vous-mêmes.",
@@ -465,182 +422,144 @@
       offlineText: "Je tiens à être clair : ce jeu ne sera <b>jamais</b> en ligne. Si vous voulez jouer à quelque chose en ligne, allez jouer à Rucoy. Celui-ci sera toujours hors ligne.",
       saveTitle: "Votre progression",
       saveText: "Votre progression est enregistrée sur votre appareil. Quand j’annoncerai une mise à jour, ne désinstallez pas le jeu. Téléchargez simplement le nouvel APK et un bouton « Mettre à jour » apparaîtra. Dès que vous désinstallez le jeu de votre téléphone, votre progression cesse d’exister.",
+      installTitle: "Comment l’installer",
+      s1t: "Téléchargez l’APK", s1d: "Touchez le bouton de téléchargement de cette page.",
+      s2t: "Ouvrez le fichier", s2d: "Si Android le demande, autorisez l’installation depuis votre navigateur.",
+      s3t: "Installez et jouez", s3d: "Pour mettre à jour, installez le nouvel APK par-dessus l’ancien.",
       footer: "Créé par Ghhnu",
-      dlTitle: "Téléchargement",
-      dlStarting: "Démarrage…",
-      dlComplete: "Téléchargement terminé",
-      dlStarted: "Téléchargement lancé",
+      dlTitle: "Téléchargement", dlStarting: "Démarrage…", dlComplete: "Téléchargement terminé", dlStarted: "Téléchargement lancé",
       dlOpenApk: "Ouvrez l’APK sur votre téléphone pour installer le jeu.",
       dlBrowser: "Votre navigateur gère le téléchargement. Consultez votre dossier de téléchargements.",
-      dlFailTitle: "Échec du téléchargement",
-      dlError: "Le fichier est introuvable. Réessayez plus tard.",
-      close: "Fermer",
-      of: "sur",
-      downloaded: "téléchargés"
+      dlFailTitle: "Échec du téléchargement", dlError: "Le fichier est introuvable. Réessayez plus tard.",
+      cancel: "Annuler", close: "Fermer", of: "sur", downloaded: "téléchargés"
     }
   };
 
-  var current = "en"; // idioma por defecto
+  var current = "en";
   var root = document.documentElement;
+  var $ = function (id) { return document.getElementById(id); };
   var metaDesc = document.querySelector('meta[name="description"]');
-  var langBtn = document.getElementById("langBtn");
-  var langMenu = document.getElementById("langMenu");
-  var langCode = document.getElementById("langCode");
+  var langBtn = $("langBtn"), langMenu = $("langMenu"), langCode = $("langCode");
+  var items = Array.prototype.slice.call(langMenu.querySelectorAll("button"));
   var busy = false;
+  var FX_MS = 450;
+  var reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-  function t(key) { return I18N[current][key]; }
+  function t(k) { return I18N[current][k]; }
+  function each(sel, fn) { Array.prototype.forEach.call(document.querySelectorAll(sel), fn); }
 
   function applyLang(code) {
     current = code;
-    var dict = I18N[code];
+    var d = I18N[code];
     root.lang = code;
-    metaDesc.setAttribute("content", dict.metaDesc);
-    Array.prototype.forEach.call(document.querySelectorAll("[data-i18n]"), function (el) {
-      el.textContent = dict[el.getAttribute("data-i18n")];
-    });
-    Array.prototype.forEach.call(document.querySelectorAll("[data-i18n-html]"), function (el) {
-      el.innerHTML = dict[el.getAttribute("data-i18n-html")];
-    });
-    Array.prototype.forEach.call(document.querySelectorAll("[data-i18n-aria]"), function (el) {
-      el.setAttribute("aria-label", dict[el.getAttribute("data-i18n-aria")]);
-    });
+    metaDesc.setAttribute("content", d.metaDesc);
+    each("[data-i18n]", function (el) { el.textContent = d[el.getAttribute("data-i18n")]; });
+    each("[data-i18n-html]", function (el) { el.innerHTML = d[el.getAttribute("data-i18n-html")]; });
+    each("[data-i18n-aria]", function (el) { el.setAttribute("aria-label", d[el.getAttribute("data-i18n-aria")]); });
     langCode.textContent = code.toUpperCase();
-    Array.prototype.forEach.call(langMenu.querySelectorAll("button"), function (b) {
-      b.setAttribute("aria-checked", b.getAttribute("data-lang") === code ? "true" : "false");
-    });
+    items.forEach(function (b) { b.setAttribute("aria-checked", b.getAttribute("data-lang") === code ? "true" : "false"); });
   }
 
-  /* ---------- Menú de idioma ---------- */
+  // Idioma inicial: el guardado, o el del navegador, o inglés
+  var saved = null;
+  try { saved = localStorage.getItem("ghhnu-lang"); } catch (e) {}
+  var nav = ((navigator.languages && navigator.languages[0]) || navigator.language || "en").slice(0, 2).toLowerCase();
+  var start = I18N[saved] ? saved : (I18N[nav] ? nav : "en");
+  if (start !== "en") applyLang(start);
+
+  /* Menú de idioma, con teclado */
   function openMenu() {
-    langMenu.hidden = false;
-    langBtn.setAttribute("aria-expanded", "true");
+    langMenu.hidden = false; langBtn.setAttribute("aria-expanded", "true");
+    (items.filter(function (b) { return b.getAttribute("aria-checked") === "true"; })[0] || items[0]).focus();
   }
-  function closeMenu() {
-    langMenu.hidden = true;
-    langBtn.setAttribute("aria-expanded", "false");
+  function closeMenu(refocus) {
+    langMenu.hidden = true; langBtn.setAttribute("aria-expanded", "false");
+    if (refocus) langBtn.focus();
   }
-  langBtn.addEventListener("click", function (e) {
-    e.stopPropagation();
-    if (langMenu.hidden) openMenu(); else closeMenu();
+  langBtn.addEventListener("click", function (e) { e.stopPropagation(); langMenu.hidden ? openMenu() : closeMenu(); });
+  document.addEventListener("click", function (e) { if (!langMenu.hidden && !langMenu.contains(e.target)) closeMenu(); });
+  langMenu.addEventListener("keydown", function (e) {
+    var i = items.indexOf(document.activeElement);
+    if (e.key === "ArrowDown") { e.preventDefault(); items[(i + 1) % items.length].focus(); }
+    else if (e.key === "ArrowUp") { e.preventDefault(); items[(i - 1 + items.length) % items.length].focus(); }
+    else if (e.key === "Escape") { closeMenu(true); }
+    else if (e.key === "Tab") { closeMenu(); }
   });
-  document.addEventListener("click", function (e) {
-    if (!langMenu.hidden && !langMenu.contains(e.target)) closeMenu();
-  });
-  document.addEventListener("keydown", function (e) {
-    if (e.key === "Escape" && !langMenu.hidden) { closeMenu(); langBtn.focus(); }
-  });
-
-  /* ---------- Cambio de idioma con difuminado ---------- */
-  var reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-
-  // Duración del difuminado en milisegundos (debe coincidir con --fx-time del CSS)
-  var FX_MS = 450;
 
   function switchLang(code) {
-    closeMenu();
+    closeMenu(true);
     if (busy || code === current) return;
+    try { localStorage.setItem("ghhnu-lang", code); } catch (e) {}
     if (reduceMotion) { applyLang(code); return; }
-
     busy = true;
-
-    // 1) El contenido se difumina y se desvanece
     root.classList.add("fx-out");
-
     setTimeout(function () {
-      // 2) Con la página ya invisible, se cambia el idioma
       window.scrollTo(0, 0);
       applyLang(code);
-
-      // 3) El contenido vuelve a aparecer nítido
       root.classList.remove("fx-out");
-
       setTimeout(function () { busy = false; }, FX_MS);
     }, FX_MS);
   }
+  items.forEach(function (b) { b.addEventListener("click", function () { switchLang(b.getAttribute("data-lang")); }); });
 
-  Array.prototype.forEach.call(langMenu.querySelectorAll("button"), function (b) {
-    b.addEventListener("click", function () { switchLang(b.getAttribute("data-lang")); });
-  });
+  /* Descarga */
+  var btn = $("downloadBtn"), overlay = $("overlay"), bar = $("bar"), fill = $("barFill");
+  var pct = $("barPct"), stats = $("dlStats"), title = $("dl-title"), closeBtn = $("closeBtn");
+  var controller = null;
+  var done = false;
 
-  /* ---------- Descarga ---------- */
-  var btn = document.getElementById("downloadBtn");
-  var overlay = document.getElementById("overlay");
-  var bar = document.getElementById("bar");
-  var fill = document.getElementById("barFill");
-  var pct = document.getElementById("barPct");
-  var stats = document.getElementById("dlStats");
-  var title = document.getElementById("dl-title");
-  var actions = document.getElementById("dlActions");
-  var closeBtn = document.getElementById("closeBtn");
-
-  function mb(bytes) { return (bytes / 1048576).toFixed(1) + " MB"; }
-
+  function mb(b) { return (b / 1048576).toFixed(1) + " MB"; }
   function setProgress(p) {
     fill.style.width = p + "%";
     pct.textContent = Math.round(p) + "%";
     bar.setAttribute("aria-valuenow", Math.round(p));
   }
-
   function saveBlob(blob) {
     var url = URL.createObjectURL(blob);
     var a = document.createElement("a");
-    a.href = url;
-    a.download = FILE;
-    document.body.appendChild(a);
-    a.click();
-    a.remove();
+    a.href = url; a.download = FILE;
+    document.body.appendChild(a); a.click(); a.remove();
     setTimeout(function () { URL.revokeObjectURL(url); }, 10000);
   }
-
   function finish(msg, heading) {
-    title.textContent = heading;
-    stats.textContent = msg;
-    actions.classList.add("show");
-    btn.disabled = false;
-    closeBtn.focus();
+    done = true; controller = null;
+    title.textContent = heading; stats.textContent = msg;
+    closeBtn.textContent = t("close"); closeBtn.removeAttribute("data-i18n");
+    btn.disabled = false; closeBtn.focus();
   }
-
-  // Descarga directa (por ejemplo si abres el index.html con file://)
+  function closeDialog() {
+    if (controller) { controller.abort(); controller = null; }
+    overlay.classList.remove("open");
+    btn.disabled = false; btn.focus();
+  }
   function directDownload() {
-    bar.classList.remove("indeterminate");
-    setProgress(100);
+    bar.classList.remove("indeterminate"); setProgress(100);
     var a = document.createElement("a");
-    a.href = encodeURI(FILE);
-    a.download = FILE;
-    document.body.appendChild(a);
-    a.click();
-    a.remove();
+    a.href = encodeURI(FILE); a.download = FILE;
+    document.body.appendChild(a); a.click(); a.remove();
     finish(t("dlBrowser"), t("dlStarted"));
   }
 
   async function startDownload() {
+    done = false;
     btn.disabled = true;
     overlay.classList.add("open");
-    actions.classList.remove("show");
     title.textContent = t("dlTitle");
     stats.textContent = t("dlStarting");
-    bar.classList.remove("indeterminate");
-    setProgress(0);
+    closeBtn.textContent = t("cancel"); closeBtn.setAttribute("data-i18n", "cancel");
+    bar.classList.remove("indeterminate"); setProgress(0);
+    closeBtn.focus();
 
-    if (location.protocol === "file:" || !window.fetch || !window.ReadableStream) {
-      directDownload();
-      return;
-    }
+    if (location.protocol === "file:" || !window.fetch || !window.ReadableStream) { directDownload(); return; }
 
+    controller = window.AbortController ? new AbortController() : null;
     try {
-      var res = await fetch(encodeURI(FILE), { cache: "no-store" });
-      if (!res.ok) {
-        var httpErr = new Error("HTTP " + res.status);
-        httpErr.http = true;
-        throw httpErr;
-      }
+      var res = await fetch(encodeURI(FILE), { cache: "no-store", signal: controller && controller.signal });
+      if (!res.ok) { var he = new Error("HTTP " + res.status); he.http = true; throw he; }
 
       var total = parseInt(res.headers.get("Content-Length"), 10) || 0;
       var reader = res.body.getReader();
-      var chunks = [];
-      var received = 0;
-      var t0 = performance.now();
-
+      var chunks = [], received = 0, t0 = performance.now();
       if (!total) bar.classList.add("indeterminate");
 
       while (true) {
@@ -648,7 +567,6 @@
         if (r.done) break;
         chunks.push(r.value);
         received += r.value.length;
-
         var secs = (performance.now() - t0) / 1000;
         var speed = secs > 0 ? received / secs : 0;
         if (total) {
@@ -658,29 +576,41 @@
           stats.textContent = mb(received) + " " + t("downloaded") + " · " + mb(speed) + "/s";
         }
       }
-
-      bar.classList.remove("indeterminate");
-      setProgress(100);
+      bar.classList.remove("indeterminate"); setProgress(100);
       saveBlob(new Blob(chunks, { type: "application/vnd.android.package-archive" }));
       finish(t("dlOpenApk"), t("dlComplete"));
     } catch (err) {
       bar.classList.remove("indeterminate");
-      if (err && err.http) {
-        // El servidor respondió, pero el APK no está (404, etc.)
-        setProgress(0);
-        finish(t("dlError"), t("dlFailTitle"));
-      } else {
-        // Fallo de red o de lectura: se intenta la descarga directa del navegador
-        directDownload();
-      }
+      if (err && err.name === "AbortError") return; // cancelado por el usuario
+      if (err && err.http) { setProgress(0); finish(t("dlError"), t("dlFailTitle")); }
+      else { directDownload(); }
     }
   }
 
   btn.addEventListener("click", startDownload);
-  closeBtn.addEventListener("click", function () { overlay.classList.remove("open"); btn.focus(); });
+  closeBtn.addEventListener("click", closeDialog);
   document.addEventListener("keydown", function (e) {
-    if (e.key === "Escape" && actions.classList.contains("show")) closeBtn.click();
+    if (e.key === "Escape" && overlay.classList.contains("open")) closeDialog();
   });
+
+  /* Brasas de fondo */
+  if (!reduceMotion) {
+    var em = document.createElement("div");
+    em.className = "embers";
+    em.setAttribute("aria-hidden", "true");
+    var cols = ["#f0bf4c", "#f7cf6d", "#e0645a", "#ffe08a"];
+    for (var n = 0; n < 24; n++) {
+      var ember = document.createElement("i");
+      ember.style.setProperty("--left", (Math.random() * 100).toFixed(1) + "%");
+      ember.style.setProperty("--s", (Math.random() < .5 ? 4 : 6) + "px");
+      ember.style.setProperty("--c", cols[Math.floor(Math.random() * cols.length)]);
+      ember.style.setProperty("--d", (7 + Math.random() * 8).toFixed(1) + "s");
+      ember.style.setProperty("--l", "-" + (Math.random() * 14).toFixed(1) + "s");
+      ember.style.setProperty("--x", Math.round(Math.random() * 80 - 40) + "px");
+      em.appendChild(ember);
+    }
+    document.body.appendChild(em);
+  }
 })();
 </script>
 </body>
